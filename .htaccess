@@ -1,0 +1,39 @@
+# Protect config files
+<Files "config.php">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# Protect SQL files
+<Files "*.sql">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# Protect .htaccess itself
+<Files ".htaccess">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Disable directory browsing
+Options -Indexes
+
+# Prevent access to sensitive files
+<FilesMatch "\.(log|ini|sql|bak|old)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
